@@ -39,9 +39,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="250dp"
                 android:scaleType="centerCrop"
-                android:background="@color/design_default_color_secondary"
-                android:contentDescription="@string/app_name"
-                tools:src="@tools:sample/avatars" />
+                android:background="#CCCCCC"
+                android:contentDescription="@string/app_name"/>
 
             <!-- Card Nombre -->
             <androidx.cardview.widget.CardView

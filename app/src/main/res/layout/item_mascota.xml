@@ -22,7 +22,7 @@
             android:layout_width="match_parent"
             android:layout_height="120dp"
             android:scaleType="centerCrop"
-            tools:src="@drawable/background_default"
+            android:background="#CCCCCC"
             android:contentDescription="Foto de la mascota" />
 
         <LinearLayout
