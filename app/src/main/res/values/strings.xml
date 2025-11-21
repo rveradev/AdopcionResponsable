@@ -1,3 +1,12 @@
 <resources>
     <string name="app_name">AdopcionResponsable</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="vacunado">Vacunado</string>
+    <string name="microchip">Microchip</string>
+    <string name="esterilizado">Esterilizado</string>
+    <string name="descripcion">Descripcion</string>
+    <string name="detalles_salud">Detalles y Salud</string>
+    <string name="requerimientos">Requerimientos Especificos</string>
+    <string name="solicitar_visita">Solicitar visita</string>
 </resources>

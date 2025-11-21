@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/gris_azul_tenue"
+    tools:context=".ui.home.DetalleMascotaFragment">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar_detalle"
+        android:layout_width="0dp"
+        android:layout_height="?attr/actionBarSize"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:navigationIconTint="@android:color/black"
+        app:title="Mas Informacion"
+        app:titleTextColor="@android:color/black"
+        android:background="@android:color/transparent" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toBottomOf="@id/toolbar_detalle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/btn_solicitar_visita">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="16dp">
+
+            <ImageView
+                android:id="@+id/img_mascota"
+                android:layout_width="match_parent"
+                android:layout_height="250dp"
+                android:scaleType="centerCrop"
+                android:background="@color/design_default_color_secondary"
+                android:contentDescription="@string/app_name"
+                tools:src="@tools:sample/avatars" />
+
+            <!-- Card Nombre -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginTop="-40dp"
+                app:cardCornerRadius="8dp"
+                app:cardElevation="4dp"
+                app:contentPadding="16dp">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:id="@+id/tv_nombre"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        android:maxLines="1"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        tools:text="Nombre" />
+
+                    <ImageView
+                        android:id="@+id/img_sexo"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_marginStart="4dp"  android:contentDescription="Sexo de la mascota"
+                        app:layout_constraintStart_toEndOf="@id/tv_nombre"
+                        app:layout_constraintTop_toTopOf="@id/tv_nombre"
+                        app:layout_constraintBottom_toBottomOf="@id/tv_nombre"
+                        tools:src="@drawable/ic_male" />
+
+                    <TextView
+                        android:id="@+id/tv_edad"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textSize="14sp"
+                        app:layout_constraintTop_toBottomOf="@id/tv_nombre"
+                        app:layout_constraintStart_toStartOf="parent"
+                        tools:text="Edad" />
+
+                    <TextView
+                        android:id="@+id/tv_comuna"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textSize="14sp"
+                        android:drawablePadding="4dp"
+                        android:gravity="center_vertical"
+                        app:drawableStartCompat="@drawable/ic_location"
+
+                        app:layout_constraintEnd_toEndOf="parent"  app:layout_constraintTop_toTopOf="parent"   app:layout_constraintBottom_toBottomOf="@id/tv_nombre"
+                        tools:text="Comuna" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </androidx.cardview.widget.CardView>
+
+            <!-- Etiquetas -->
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chip_group_condiciones"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginTop="8dp"
+                app:singleLine="true">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_vacunado"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/vacunado"
+                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    app:chipBackgroundColor="@android:color/white"
+                    android:textColor="@android:color/black"
+                    app:chipStrokeColor="@android:color/darker_gray"
+                    app:chipStrokeWidth="1dp"
+                    app:chipIcon="@drawable/ic_check_box"
+                    app:chipIconTint="#4CAF50"
+                    android:visibility="gone"
+                    tools:visibility="visible" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_esterilizado"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/esterilizado"
+                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    app:chipBackgroundColor="@android:color/white"
+                    android:textColor="@android:color/black"
+                    app:chipStrokeColor="@android:color/darker_gray"
+                    app:chipStrokeWidth="1dp"
+                    app:chipIcon="@drawable/ic_check_box"
+                    app:chipIconTint="#2196F3"
+                    android:visibility="gone"
+                    tools:visibility="visible" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_microchip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/microchip"
+                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    app:chipBackgroundColor="@android:color/white"
+                    android:textColor="@android:color/black"
+                    app:chipStrokeColor="@android:color/darker_gray"
+                    app:chipStrokeWidth="1dp"
+                    app:chipIcon="@drawable/ic_check_box"
+                    app:chipIconTint="@android:color/black"
+                    android:visibility="gone"
+                    tools:visibility="visible" />
+
+            </com.google.android.material.chip.ChipGroup>
+
+            <!-- Card Descripcion-->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginTop="16dp"
+                app:cardCornerRadius="8dp"
+                app:cardElevation="2dp"
+                app:contentPadding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/descripcion"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tv_descripcion"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        tools:text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin varius enim ex, eget egestas ipsum porttitor et. Esta es la descripción detallada de la mascota." />
+
+                </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+            <!-- Card Detalles y Salud-->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginTop="16dp"
+                app:cardCornerRadius="8dp"
+                app:cardElevation="2dp"
+                app:contentPadding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/detalles_salud"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <GridLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:columnCount="2"
+                        android:rowCount="4"
+                        android:layout_marginTop="8dp">
+
+                        <TextView
+                            style="@style/DetailLabel"
+                            android:text="Color:" />
+                        <TextView
+                            android:id="@+id/tv_color"
+                            style="@style/DetailValue"
+                            tools:text="Color" />
+
+                        <TextView
+                            style="@style/DetailLabel"
+                            android:text="Tamaño:" />
+                        <TextView
+                            android:id="@+id/tv_tamanio"
+                            style="@style/DetailValue"
+                            tools:text="Tamaño" />
+
+                        <TextView
+                            style="@style/DetailLabel"
+                            android:text="Raza:" />
+                        <TextView
+                            android:id="@+id/tv_raza"
+                            style="@style/DetailValue"
+                            tools:text="Edad" />
+
+                        <TextView
+                            style="@style/DetailLabel"
+                            android:text="Estado Salud:" />
+                        <TextView
+                            android:id="@+id/tv_estado_salud"
+                            style="@style/DetailValue"
+                            tools:text="Excelente" />
+
+                    </GridLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Card Requerimientos Especificos-->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginTop="16dp"
+                app:cardCornerRadius="8dp"
+                app:cardElevation="2dp"
+                app:contentPadding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/requerimientos"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tv_requerimientos"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        tools:text="Requiere un patio grande y paseos diarios de al menos una hora. No apto para departamentos." />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_solicitar_visita"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/solicitar_visita"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
