@@ -9,4 +9,10 @@
     <string name="detalles_salud">Detalles y Salud</string>
     <string name="requerimientos">Requerimientos Especificos</string>
     <string name="solicitar_visita">Solicitar visita</string>
+    <string name="bienvenida">¡Bienvenido de vuelta!</string>
+    <string name="correo_electronico">Correo Electronico</string>
+    <string name="contrasenia">Contraseña</string>
+    <string name="olvidaste_contrasenia">¿Olvidaste tu contraseña?</string>
+    <string name="login">INICIAR SESIÓN</string>
+    <string name="login_registrate">¿No tienes cuenta? Registrate aquí.</string>
 </resources>
