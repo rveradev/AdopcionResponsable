@@ -2,5 +2,7 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="gris_azul_tenue">#ECEFF1</color>
+    <color name="faint_blue_gray">#ECEFF1</color>
+    <color name="darker_gray">#AAAAAA</color>
+    <color name="red">#B00020</color>
 </resources>

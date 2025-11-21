@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:background="@color/gris_azul_tenue"
+    android:background="@color/faint_blue_gray"
     tools:context=".ui.home.DetalleMascotaFragment">
 
     <androidx.appcompat.widget.Toolbar
