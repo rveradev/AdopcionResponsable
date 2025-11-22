@@ -16,17 +16,6 @@
         android:padding="32dp"
         android:gravity="center_horizontal">
 
-        <ImageView
-            android:id="@+id/img_logo"
-            android:layout_width="150dp"
-            android:layout_height="150dp"
-            android:layout_marginTop="32dp"
-            android:layout_marginBottom="32dp"
-            android:contentDescription="Logo de la aplicación"
-            android:scaleType="centerCrop"
-            android:background="#CCCCCC"
-            tools:ignore="ContentDescription" />
-
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
