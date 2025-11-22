@@ -68,7 +68,7 @@ class HomeFragment : Fragment() {
         setupRecyclerview()
         setupObserver()
         setupListeners()
-        // Llama a la carga inicial de datos/caché
+
         viewModel.loadAllMascotas()
     }
 
@@ -100,7 +100,6 @@ class HomeFragment : Fragment() {
     }
 
     private fun setupListeners() {
-        // --- 1. Listener para el SearchView ---
         binding.svMascotas.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
 
             override fun onQueryTextSubmit(query: String?): Boolean {
@@ -111,7 +110,6 @@ class HomeFragment : Fragment() {
 
             override fun onQueryTextChange(newText: String?): Boolean {
                 val query = newText ?: ""
-                // Resetea el filtro de búsqueda si el campo queda vacío
                 if (query.isBlank() && viewModel.currentQuery.value?.isNotBlank() == true) {
                     viewModel.applyFilters(query = "")
                 }
@@ -119,30 +117,24 @@ class HomeFragment : Fragment() {
             }
         })
 
-        // --- 2. Listener para el nuevo botón de Filtro Maestro ---
         binding.btnOpenFilters.setOnClickListener {
             showMainFilterDialog()
         }
 
     }
 
-    // ----------------------------------------------------------------------
-    // --- DIÁLOGOS DE FILTRADO (NUEVAS FUNCIONES) ---
-    // ----------------------------------------------------------------------
-
     private fun showMainFilterDialog() {
 
-        // 🌟 OPCIONES: Incluir Región y Comuna por separado
         val regionText = viewModel.currentRegion.value?.let { "Región: $it" } ?: "Región"
         val comunaText = viewModel.currentComuna.value?.let { "Comuna: $it" } ?: "Comuna"
         val sizeText = viewModel.currentTamanio.value?.let { "Tamaño: $it" } ?: "Tamaño"
         val ageText = viewModel.currentEdad.value?.let { "Edad: $it" } ?: "Edad"
 
         val filterNames = arrayOf(
-            regionText, // Muestra el filtro activo
-            comunaText, // Muestra el filtro activo
-            sizeText,   // Muestra el filtro activo
-            ageText,    // Muestra el filtro activo
+            regionText,
+            comunaText,
+            sizeText,
+            ageText,
             "Limpiar Todos los Filtros"
         )
 
@@ -151,11 +143,11 @@ class HomeFragment : Fragment() {
             .setItems(filterNames) { dialog, which ->
                 dialog.dismiss()
                 when (which) {
-                    0 -> showRegionDialog()        // Nuevo diálogo
-                    1 -> showComunaDialog()        // Nuevo diálogo
-                    2 -> showSizeDialog()          // Existente
-                    3 -> showAgeDialog()           // Existente
-                    4 -> {                         // Limpiar todo
+                    0 -> showRegionDialog()
+                    1 -> showComunaDialog()
+                    2 -> showSizeDialog()
+                    3 -> showAgeDialog()
+                    4 -> {
                         viewModel.applyFilters(
                             query = viewModel.currentQuery.value,
                             region = null, comuna = null,
@@ -194,16 +186,14 @@ class HomeFragment : Fragment() {
             title = "Filtrar por Región",
             options = opcionesRegiones,
             currentSelection = viewModel.currentRegion.value
-        ) { selectedRegion ->
-            // Si la región cambia, reseteamos Comuna en applyFilters (ver sección 2)
-            viewModel.applyFilters(region = selectedRegion)
+        ) {
+            viewModel.applyFilters(region = it)
         }
     }
 
     private fun showComunaDialog() {
         val currentRegion = viewModel.currentRegion.value
 
-        // Validar si la región está seleccionada para poder mostrar las comunas
         if (currentRegion == null) {
             Toast.makeText(requireContext(), "Debes seleccionar una Región primero", Toast.LENGTH_LONG).show()
             return
@@ -215,15 +205,10 @@ class HomeFragment : Fragment() {
             title = "Filtrar por Comuna en $currentRegion",
             options = opcionesComuna,
             currentSelection = viewModel.currentComuna.value
-        ) { selectedComuna ->
-            // Aplicamos la comuna, manteniendo la región actual
-            viewModel.applyFilters(comuna = selectedComuna)
+        ) {
+            viewModel.applyFilters(comuna = it)
         }
     }
-
-    // ----------------------------------------------------------------------
-    // --- FUNCIONES AUXILIARES (Sin Cambios) ---
-    // ----------------------------------------------------------------------
 
     private fun getComunasForRegion(regionName: String): List<String> {
         val regionIndex = opcionesRegiones.indexOf(regionName)

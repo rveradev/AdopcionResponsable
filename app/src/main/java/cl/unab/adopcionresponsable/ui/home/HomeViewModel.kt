@@ -48,11 +48,11 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch(Dispatchers.IO) {
             _cargando.postValue(true)
             try {
-                // Carga la lista completa solo desde la base de datos (DAO)
+                // Carga la lista completa solo desde la base de datos
                 val fetchedList = dao.getAll()
                 _allMascotas.postValue(fetchedList) // Guarda en caché
 
-                // Después de cargar, aplica el filtro inicial (que será 'Todos')
+                // Aplica el filtro inicial
                 filterMascotas(fetchedList)
 
                 _error.postValue(null)
@@ -84,17 +84,11 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         _currentTamanio.value = tamano
         _currentEdad.value = edad
 
-        // Disparamos la función de filtrado con los nuevos estados
         filterMascotas(_allMascotas.value ?: emptyList())
     }
 
     fun filterMascotas(listaCompleta: List<Mascota>) {
         viewModelScope.launch(Dispatchers.Default) {
-            // Mantenemos el _cargando, aunque el filtrado sea rápido.
-            // Opcional: podrías omitir postValue(true) aquí para no mostrar el spinner
-            // en filtros de memoria rápidos, y solo en loadAllMascotas().
-            // _cargando.postValue(true) // <- Opcional, si quieres que el filtro sea instantáneo
-
             try {
                 val queryActual = _currentQuery.value ?: ""
                 val regionActual = _currentRegion.value
@@ -108,14 +102,10 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
                                 it.raza.contains(queryActual, true) ||
                                 it.especie.contains(queryActual, true)
 
-                    // 🌟 CORREGIDO: Usar regionActual
                     val matchesRegion = if (regionActual == null) true else it.region == regionActual
-                    // 🌟 CORREGIDO: Usar comunaActual
                     val matchesComuna = if (comunaActual == null) true else it.comuna == comunaActual
-                    // 🌟 CORREGIDO: Usar tamanoActual
                     val matchesTamano = if (tamanoActual == null) true else it.tamanio == tamanoActual
 
-                    // 🌟 CORREGIDO: Usar edadActual
                     val matchesEdad = if (edadActual == null) {
                         true
                     } else {
@@ -124,7 +114,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
                         if (ageInYears < 0) {
                             false
                         } else {
-                            when (edadActual) { // Usamos edadActual
+                            when (edadActual) {
                                 "Cachorro" -> ageInYears in 0..1L
                                 "Junior" -> ageInYears in 2..3L
                                 "Adulto" -> ageInYears in 4..7L
@@ -141,22 +131,19 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
                 _error.postValue(null)
             } catch (e: Exception) {
                 _error.postValue("ERROR al aplicar filtros: ${e.message}")
-            } // finally { _cargando.postValue(false) } // No es necesario si se usa solo en loadAllMascotas
+            }
         }
     }
 
     private fun getAgeInYears(birthDateString: String): Long {
         return try {
-            // 🌟 CLAVE: Definir el formato de fecha que usa la BD (dd/MM/yyyy)
             val formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy")
 
-            // 🌟 USAR EL FORMATTER AL PARSEAR
             val birthDate = LocalDate.parse(birthDateString, formatter)
 
             val currentDate = LocalDate.now()
             ChronoUnit.YEARS.between(birthDate, currentDate)
         } catch (e: Exception) {
-            // Si hay un error de parseo (formato incorrecto), devuelve -1
             -1L
         }
     }
