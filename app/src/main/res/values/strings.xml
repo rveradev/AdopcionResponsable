@@ -15,4 +15,14 @@
     <string name="olvidaste_contrasenia">¿Olvidaste tu contraseña?</string>
     <string name="login">INICIAR SESIÓN</string>
     <string name="login_registrate">¿No tienes cuenta? Registrate aquí.</string>
+    <string name="siguiente">Siguiente</string>
+    <string name="anterior">Anterior</string>
+    <string name="finalizar_registro">Finalizar Registro</string>
+
+    <!-- Navbar -->
+    <string name="inicio">Inicio</string>
+    <string name="perfil">Perfil</string>
+    <string name="ingresar">Ingresar</string>
+    <string name="informacion">Informacion</string>
+
 </resources>

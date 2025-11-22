@@ -16,6 +16,7 @@ data class Mascota(
     val sexo: String,
     val raza: String,
     val color: String,
+    val region: String,
     val comuna: String,
     val tamanio: String,
     val esterilizado: Boolean,
