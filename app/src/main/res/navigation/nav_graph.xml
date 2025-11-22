@@ -69,4 +69,10 @@
             app:popUpToInclusive="true" />
     </fragment>
 
+    <fragment
+        android:id="@+id/informacionFragment"
+        android:name="cl.unab.adopcionresponsable.ui.info.InformacionFragment"
+        android:label="Mas Sobre Mascotas"
+        tools:layout="@layout/fragment_informacion"/>
+
 </navigation>

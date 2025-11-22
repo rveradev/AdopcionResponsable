@@ -25,4 +25,10 @@
     <string name="ingresar">Ingresar</string>
     <string name="informacion">Informacion</string>
 
+    <!-- Home filters default -->
+    <string name="region">Región</string>
+    <string name="comuna">Comuna</string>
+    <string name="tamanio">Tamaño</string>
+    <string name="edad">Edad</string>
+    <string name="registro_nacional">Registro Nacional</string>
 </resources>

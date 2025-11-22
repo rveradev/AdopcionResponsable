@@ -3,6 +3,7 @@
     <!-- ESPECIES -->
     <string-array name="especies_array">
         <item>Perro</item>
+        <item>Gato</item>
     </string-array>
 
 
@@ -41,6 +42,14 @@
         <item>Letárgico/Deprimido</item>
 
         <item>Otro (Especificar en notas)</item>
+    </string-array>
+
+    <!-- CATEGORIA EDADES -->
+    <string-array name="edades_array">
+        <item>Cachorro</item>
+        <item>Junior</item>
+        <item>Adulto</item>
+        <item>Senior</item>
     </string-array>
 
 

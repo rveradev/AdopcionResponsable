@@ -12,80 +12,49 @@
         android:id="@+id/sv_mascotas"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:queryHint="Buscar..."
+        android:layout_marginEnd="4dp"
         app:iconifiedByDefault="false"
+        app:queryHint="Buscar por nombre, raza o especie"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toStartOf="@id/btn_open_filters"/>
 
-    <LinearLayout
-        android:id="@+id/filter_container"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:layout_marginTop="8dp"
-        app:layout_constraintTop_toBottomOf="@id/sv_mascotas"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btn_filter_comuna"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Comuna"
-            android:layout_marginEnd="4dp"
-            app:icon="@drawable/ic_arrow_drop_down"
-            app:iconGravity="end"
-            style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btn_filter_size"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Tamaño"
-            android:layout_marginStart="4dp"
-            android:layout_marginEnd="4dp"
-            app:icon="@drawable/ic_arrow_drop_down"
-            app:iconGravity="end"
-            style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btn_filter_age"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Edad"
-            android:layout_marginStart="4dp"
-            app:icon="@drawable/ic_arrow_drop_down"
-            app:iconGravity="end"
-            style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
-
-    </LinearLayout>
-
-    <ProgressBar
-        android:id="@+id/progressBar"
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_open_filters"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
-        android:visibility="gone"
-        tools:visibility="visible"
-        android:layout_marginVertical="24dp"
-        app:layout_constraintTop_toBottomOf="@id/filter_container"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
+        android:text=""
+        app:icon="@drawable/ic_filter_list"
+        app:iconGravity="textStart"
+        app:iconSize="24dp"
+        style="@style/Widget.MaterialComponents.Button.OutlinedButton.Icon"
+        app:layout_constraintTop_toTopOf="@id/sv_mascotas"
+        app:layout_constraintBottom_toBottomOf="@id/sv_mascotas"
+        app:layout_constraintEnd_toEndOf="parent"
+        />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rv_mascotas"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginTop="16dp"
-        app:layout_constraintTop_toBottomOf="@id/progressBar"
+        android:layout_marginTop="8dp"
+        app:layout_constraintTop_toBottomOf="@id/sv_mascotas"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
-        tools:listitem="@layout/item_mascota" />
+        tools:listitem="@layout/item_mascota"
+        />
+
+    <ProgressBar
+        android:id="@+id/progressBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        tools:visibility="visible"
+        app:layout_constraintTop_toTopOf="@id/rv_mascotas"
+        app:layout_constraintBottom_toBottomOf="@id/rv_mascotas"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
