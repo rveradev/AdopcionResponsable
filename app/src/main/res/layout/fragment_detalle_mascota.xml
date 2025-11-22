@@ -72,7 +72,8 @@
                         android:id="@+id/img_sexo"
                         android:layout_width="24dp"
                         android:layout_height="24dp"
-                        android:layout_marginStart="4dp"  android:contentDescription="Sexo de la mascota"
+                        android:layout_marginStart="4dp"
+                        android:contentDescription="Sexo de la mascota"
                         app:layout_constraintStart_toEndOf="@id/tv_nombre"
                         app:layout_constraintTop_toTopOf="@id/tv_nombre"
                         app:layout_constraintBottom_toBottomOf="@id/tv_nombre"
@@ -83,6 +84,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:textSize="14sp"
+                        android:layout_marginTop="4dp"
                         app:layout_constraintTop_toBottomOf="@id/tv_nombre"
                         app:layout_constraintStart_toStartOf="parent"
                         tools:text="Edad" />
@@ -94,9 +96,13 @@
                         android:textSize="14sp"
                         android:drawablePadding="4dp"
                         android:gravity="center_vertical"
-                        app:drawableStartCompat="@drawable/ic_location"
+                        android:drawableEnd="@drawable/ic_location"
 
-                        app:layout_constraintEnd_toEndOf="parent"  app:layout_constraintTop_toTopOf="parent"   app:layout_constraintBottom_toBottomOf="@id/tv_nombre"
+                        app:layout_constraintEnd_toEndOf="parent"
+
+                        app:layout_constraintTop_toBottomOf="@id/tv_edad"
+
+                        app:layout_constraintBottom_toBottomOf="parent"
                         tools:text="Comuna" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
@@ -111,22 +117,15 @@
                 android:layout_marginStart="16dp"
                 android:layout_marginEnd="16dp"
                 android:layout_marginTop="8dp"
-                app:singleLine="true">
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chip_vacunado"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/vacunado"
-                    style="@style/Widget.MaterialComponents.Chip.Filter"
-                    app:chipBackgroundColor="@android:color/white"
-                    android:textColor="@android:color/black"
-                    app:chipStrokeColor="@android:color/darker_gray"
-                    app:chipStrokeWidth="1dp"
-                    app:chipIcon="@drawable/ic_check_box"
-                    app:chipIconTint="#4CAF50"
-                    android:visibility="gone"
-                    tools:visibility="visible" />
+                app:singleLine="false"> <com.google.android.material.chip.Chip
+                android:id="@+id/chip_vacunado"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/vacunado"
+                style="@style/Widget.MaterialComponents.Chip.Filter"
+                app:chipIcon="@drawable/ic_check_box"
+                android:visibility="gone"
+                tools:visibility="visible" />
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chip_esterilizado"
@@ -134,12 +133,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/esterilizado"
                     style="@style/Widget.MaterialComponents.Chip.Filter"
-                    app:chipBackgroundColor="@android:color/white"
-                    android:textColor="@android:color/black"
-                    app:chipStrokeColor="@android:color/darker_gray"
-                    app:chipStrokeWidth="1dp"
                     app:chipIcon="@drawable/ic_check_box"
-                    app:chipIconTint="#2196F3"
                     android:visibility="gone"
                     tools:visibility="visible" />
 
@@ -149,12 +143,17 @@
                     android:layout_height="wrap_content"
                     android:text="@string/microchip"
                     style="@style/Widget.MaterialComponents.Chip.Filter"
-                    app:chipBackgroundColor="@android:color/white"
-                    android:textColor="@android:color/black"
-                    app:chipStrokeColor="@android:color/darker_gray"
-                    app:chipStrokeWidth="1dp"
                     app:chipIcon="@drawable/ic_check_box"
-                    app:chipIconTint="@android:color/black"
+                    android:visibility="gone"
+                    tools:visibility="visible" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_registro_nacional"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/registro_nacional"
+                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    app:chipIcon="@drawable/ic_check_box"
                     android:visibility="gone"
                     tools:visibility="visible" />
 

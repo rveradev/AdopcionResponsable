@@ -53,13 +53,6 @@ class DetalleMascotaFragment : Fragment() {
             tvComuna.text = "${mascota.comuna}, ${mascota.region}"
             tvEdad.text = mascota.fecha_nacimiento.calcularEdadDesdeFecha()
 
-            val iconSexo = if (mascota.sexo.equals("Macho", ignoreCase = true)) {
-                R.drawable.ic_male
-            } else {
-                R.drawable.ic_female
-            }
-            imgSexo.setImageResource(iconSexo)
-
             if (mascota.ruta_imagen.isNotEmpty()) {
                 try {
                     imgMascota.setImageURI(Uri.parse(mascota.ruta_imagen))
@@ -78,10 +71,37 @@ class DetalleMascotaFragment : Fragment() {
             tvRaza.text = mascota.raza
             tvEstadoSalud.text = mascota.estado_salud
 
-            chipVacunado.visibility = if (mascota.vacunado) View.VISIBLE else View.GONE
-            chipEsterilizado.visibility = if (mascota.esterilizado) View.VISIBLE else View.GONE
+            if (mascota.vacunado) {
+                chipVacunado.visibility = View.VISIBLE
+                chipVacunado.isChecked = true // Marcar como seleccionado
+                chipVacunado.isCheckable = false // Hacerlo no clicable
+            } else {
+                chipVacunado.visibility = View.GONE
+            }
 
-            chipMicrochip.visibility = if (mascota.microchip.isNotBlank()) View.VISIBLE else View.GONE
+            if (mascota.esterilizado) {
+                chipEsterilizado.visibility = View.VISIBLE
+                chipEsterilizado.isChecked = true
+                chipEsterilizado.isCheckable = false
+            } else {
+                chipEsterilizado.visibility = View.GONE
+            }
+
+            if (mascota.microchip.isNotBlank()) {
+                chipMicrochip.visibility = View.VISIBLE
+                chipMicrochip.isChecked = true
+                chipMicrochip.isCheckable = false
+            } else {
+                chipMicrochip.visibility = View.GONE
+            }
+
+            if (mascota.registro_nacional.isNotBlank()) {
+                chipRegistroNacional.visibility = View.VISIBLE
+                chipRegistroNacional.isChecked = true
+                chipRegistroNacional.isCheckable = false
+            } else {
+                chipRegistroNacional.visibility = View.GONE
+            }
         }
     }
 
