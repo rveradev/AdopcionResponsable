@@ -25,5 +25,6 @@ data class Mascota(
     val fecha_nacimiento: String,
     val registro_nacional: String,
     val microchip: String,
-    val ruta_imagen: String
+    val ruta_imagen: String,
+    val email_duenio: String
 ) : Parcelable
