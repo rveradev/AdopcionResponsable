@@ -1,11 +1,13 @@
 package cl.unab.adopcionresponsable.ui.home
 
+import android.content.Context
 import android.net.Uri
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import cl.unab.adopcionresponsable.R
@@ -36,6 +38,7 @@ class DetalleMascotaFragment : Fragment() {
         cargarMascota(mascotaActual)
 
         setupListener()
+        visibilidadAgendarVisita()
     }
 
     private fun setupListener() {
@@ -73,8 +76,8 @@ class DetalleMascotaFragment : Fragment() {
 
             if (mascota.vacunado) {
                 chipVacunado.visibility = View.VISIBLE
-                chipVacunado.isChecked = true // Marcar como seleccionado
-                chipVacunado.isCheckable = false // Hacerlo no clicable
+                chipVacunado.isChecked = true
+                chipVacunado.isCheckable = false
             } else {
                 chipVacunado.visibility = View.GONE
             }
@@ -101,6 +104,34 @@ class DetalleMascotaFragment : Fragment() {
                 chipRegistroNacional.isCheckable = false
             } else {
                 chipRegistroNacional.visibility = View.GONE
+            }
+        }
+    }
+
+    private fun esUsuarioLogueado(): Boolean {
+        val sharedPref = requireContext().getSharedPreferences("MyAppPrefs", Context.MODE_PRIVATE)
+        return sharedPref.getBoolean("IS_LOGGED_IN", false)
+    }
+
+    private fun getUsuarioEmail(): String {
+        val sharedPref = requireContext().getSharedPreferences("MyAppPrefs", Context.MODE_PRIVATE)
+        return sharedPref.getString("CURRENT_USER_EMAIL", "") ?: ""
+    }
+
+    private fun visibilidadAgendarVisita() {
+        val estaLogueado = esUsuarioLogueado()
+
+        if (estaLogueado) {
+            val email = getUsuarioEmail()
+            if (email != mascotaActual.email_duenio)
+            binding.btnSolicitarVisita.visibility = View.VISIBLE
+        } else {
+            binding.btnSolicitarVisita.visibility = View.GONE
+        }
+
+        if (estaLogueado) {
+            binding.btnSolicitarVisita.setOnClickListener {
+                Toast.makeText(context, "Navegando a formulario de solicitud...", Toast.LENGTH_SHORT).show()
             }
         }
     }
