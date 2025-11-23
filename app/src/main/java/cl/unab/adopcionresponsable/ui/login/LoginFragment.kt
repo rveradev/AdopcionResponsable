@@ -12,6 +12,7 @@ import cl.unab.adopcionresponsable.R
 import cl.unab.adopcionresponsable.databinding.FragmentLoginBinding
 import android.os.Handler
 import android.os.Looper
+import androidx.navigation.NavOptions
 import cl.unab.adopcionresponsable.ui.MainActivity
 
 class LoginFragment : Fragment() {
@@ -59,13 +60,19 @@ class LoginFragment : Fragment() {
                     (activity as? MainActivity)?.actualizarVisibilidadNavbar(true)
 
                     Toast.makeText(context, "Bienvenido, ${email}!", Toast.LENGTH_SHORT).show()
-                    findNavController().navigate(R.id.action_loginFragment_to_homeFragment)
+
+                    val navOptions = NavOptions.Builder()
+                        .setPopUpTo(R.id.homeFragment, true)
+                        .setLaunchSingleTop(true)
+                        .build()
+
+                    findNavController().navigate(R.id.action_loginFragment_to_homeFragment, null, navOptions)
 
                 } else {
                     setLoadingState(false)
                     Toast.makeText(context, "Email o contraseña incorrectos", Toast.LENGTH_SHORT).show()
                 }
-            }, 1500) // 1500 ms de retraso simulado
+            }, 1500)
         }
     }
 
