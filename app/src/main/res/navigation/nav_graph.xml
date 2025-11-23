@@ -59,48 +59,52 @@
 
     </fragment>
 
+    <!-- PET ADMISSION -->
+    <navigation
+        android:id="@+id/registroMascotaFlow"
+        app:startDestination="@id/informacionMascotaFragment">
+
+        <fragment
+            android:id="@+id/informacionMascotaFragment"
+            android:name="cl.unab.adopcionresponsable.ui.pet.InformacionMascotaFragment"
+            android:label="Información sobre la Mascota"
+            tools:layout="@layout/fragment_informacion_mascota">
+
+            <action
+                android:id="@+id/action_to_formulario"
+                app:destination="@id/formularioMascotaFragment" />
+        </fragment>
+
+        <fragment
+            android:id="@+id/formularioMascotaFragment"
+            android:name="cl.unab.adopcionresponsable.ui.pet.FormularioMascotaFragment"
+            android:label="Registro de Mascota"
+            tools:layout="@layout/fragment_formulario_mascota">
+
+            <action
+                android:id="@+id/action_formularioMascotaFragment_to_exitoRegistroFragment"
+                app:destination="@id/exitoRegistroFragment" />
+        </fragment>
+
+        <fragment
+            android:id="@+id/exitoRegistroFragment"
+            android:name="cl.unab.adopcionresponsable.ui.pet.ExitoRegistroFragment"
+            android:label="Registro Completado"
+            tools:layout="@layout/fragment_exito_registro" >
+
+            <action
+                android:id="@+id/action_exit_to_home"
+                app:destination="@id/homeFragment"
+                app:popUpTo="@id/registroMascotaFlow"
+                app:popUpToInclusive="true" />
+        </fragment>
+    </navigation>
 
     <!-- INFORMATION -->
     <fragment
-        android:id="@+id/informacionMascotaFragment"
-        android:name="cl.unab.adopcionresponsable.ui.pet.InformacionMascotaFragment"
-        android:label="Información sobre la Mascota"
-        tools:layout="@layout/fragment_informacion_mascota">
-
-        <action
-            android:id="@+id/action_to_formulario"
-            app:destination="@id/formularioMascotaFragment" />
-    </fragment>
-
-    <!-- PET ADMISSION -->
-    <fragment
-        android:id="@+id/formularioMascotaFragment"
-        android:name="cl.unab.adopcionresponsable.ui.pet.FormularioMascotaFragment"
-        android:label="Registro de Mascota"
-        tools:layout="@layout/fragment_formulario_mascota">
-
-        <action
-            android:id="@+id/action_formularioMascotaFragment_to_exitoRegistroFragment"
-            app:destination="@id/exitoRegistroFragment" />
-    </fragment>
-
-    <fragment
-        android:id="@+id/exitoRegistroFragment"
-        android:name="cl.unab.adopcionresponsable.ui.pet.ExitoRegistroFragment"
-        android:label="Registro Completado"
-        tools:layout="@layout/fragment_exito_registro" >
-
-        <action
-            android:id="@+id/action_exit_to_home"
-            app:destination="@id/homeFragment"
-            app:popUpTo="@id/informacionMascotaFragment"
-            app:popUpToInclusive="true" />
-    </fragment>
-
-    <fragment
         android:id="@+id/informacionFragment"
         android:name="cl.unab.adopcionresponsable.ui.info.InformacionFragment"
-        android:label="Mas Sobre Mascotas"
+        android:label="Información sobre nuestras Mascotas"
         tools:layout="@layout/fragment_informacion"/>
 
 </navigation>

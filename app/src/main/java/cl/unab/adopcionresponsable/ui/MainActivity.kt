@@ -41,18 +41,33 @@ class MainActivity : AppCompatActivity() {
         val navController = navHostFragment.navController
         val bottomNavView = binding.bottomNavigation
 
-        bottomNavView.setupWithNavController(navController)
+        bottomNavView.setOnItemSelectedListener { item ->
+            val estaLogueado = esUsuarioLogueado()
 
-        navController.addOnDestinationChangedListener { _, destination, _ ->
-            if (destination.id == R.id.perfilFragment) {
-                val estaLogueado = esUsuarioLogueado()
-                if (!estaLogueado) {
-                    navController.navigate(R.id.loginFragment, null,
-                        NavOptions.Builder()
-                            .setPopUpTo(R.id.perfilFragment, true)
-                            .build()
-                    )
+            val navOptions = NavOptions.Builder()
+                .setLaunchSingleTop(true)
+                .setPopUpTo(navController.graph.startDestinationId, false)
+                .build()
+
+
+            return@setOnItemSelectedListener when (item.itemId) {
+                R.id.perfilFragment -> {
+                    val destinoFinal = if (estaLogueado) R.id.perfilFragment else R.id.loginFragment
+                    navController.navigate(destinoFinal, null, navOptions)
+                    true
                 }
+
+                R.id.registroMascotaFlow -> {
+                    navController.navigate(R.id.registroMascotaFlow, null, navOptions)
+                    true
+                }
+
+                R.id.homeFragment, R.id.informacionFragment -> {
+                    navController.navigate(item.itemId, null, navOptions)
+                    true
+                }
+
+                else -> false
             }
         }
     }
@@ -64,7 +79,7 @@ class MainActivity : AppCompatActivity() {
 
     fun actualizarVisibilidadNavbar(estaLogueado: Boolean) {
         val menu = binding.bottomNavigation.menu
-        val itemIngresar = menu.findItem(R.id.informacionMascotaFragment)
+        val itemIngresar = menu.findItem(R.id.registroMascotaFlow)
         itemIngresar?.isVisible = estaLogueado
     }
 }
