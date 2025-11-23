@@ -14,7 +14,8 @@
         android:id="@+id/informacionMascotaFragment"
         android:enabled="true"
         android:icon="@drawable/ic_pets"
-        android:title="@string/ingresar"/>
+        android:title="@string/ingresar"
+        android:visible="false"/>
     <item
         android:id="@+id/informacionFragment"
         android:enabled="true"
