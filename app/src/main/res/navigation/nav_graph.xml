@@ -5,6 +5,7 @@
     android:id="@+id/nav_graph"
     app:startDestination="@id/homeFragment">
 
+    <!-- HOME -->
     <fragment
         android:id="@+id/homeFragment"
         android:name="cl.unab.adopcionresponsable.ui.home.HomeFragment"
@@ -27,6 +28,7 @@
             app:argType="cl.unab.adopcionresponsable.data.db.entity.Mascota" />
     </fragment>
 
+    <!-- LOGIN -->
     <fragment
         android:id="@+id/loginFragment"
         android:name="cl.unab.adopcionresponsable.ui.login.LoginFragment"
@@ -38,12 +40,27 @@
             app:destination="@+id/homeFragment"/>
     </fragment>
 
+    <!-- PROFILE -->
     <fragment
         android:id="@+id/perfilFragment"
         android:name="cl.unab.adopcionresponsable.ui.profile.PerfilFragment"
         android:label="Perfil del Usuario"
-        tools:layout="@layout/fragment_perfil"/>
+        tools:layout="@layout/fragment_perfil">
 
+        <action android:id="@+id/action_perfilFragment_to_mascotasAdopcionFragment"
+            app:destination="@id/mascotasAdopcionFragment"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/mascotasAdopcionFragment"
+        android:name="cl.unab.adopcionresponsable.ui.profile.MascotasAdopcionFragment"
+        android:label="Mis Mascotas en Adopcion"
+        tools:layout="@layout/fragment_mascotas_adopcion">
+
+    </fragment>
+
+
+    <!-- INFORMATION -->
     <fragment
         android:id="@+id/informacionMascotaFragment"
         android:name="cl.unab.adopcionresponsable.ui.pet.InformacionMascotaFragment"
@@ -55,6 +72,7 @@
             app:destination="@id/formularioMascotaFragment" />
     </fragment>
 
+    <!-- PET ADMISSION -->
     <fragment
         android:id="@+id/formularioMascotaFragment"
         android:name="cl.unab.adopcionresponsable.ui.pet.FormularioMascotaFragment"

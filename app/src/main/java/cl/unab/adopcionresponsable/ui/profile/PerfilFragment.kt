@@ -8,7 +8,6 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.navigation.NavOptions
 import androidx.navigation.fragment.findNavController
 import cl.unab.adopcionresponsable.R
@@ -32,13 +31,21 @@ class PerfilFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        binding.optionLogout.setOnClickListener {
-            cerrarSesionYRedirigir()
-        }
 
+        setupListener()
         cargarDatosUsuario()
     }
 
+
+    private fun setupListener() {
+        binding.btnMascotasEnAdopcion.setOnClickListener {
+            findNavController().navigate(R.id.action_perfilFragment_to_mascotasAdopcionFragment)
+        }
+
+        binding.optionLogout.setOnClickListener {
+            cerrarSesionYRedirigir()
+        }
+    }
     private fun cargarDatosUsuario() {
         val sharedPref = requireContext().getSharedPreferences("MyAppPrefs", Context.MODE_PRIVATE)
         val currentUserEmail = sharedPref.getString("CURRENT_USER_EMAIL", "Invitado")

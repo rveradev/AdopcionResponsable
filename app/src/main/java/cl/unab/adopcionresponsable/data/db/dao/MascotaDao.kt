@@ -23,6 +23,10 @@ interface MascotaDao {
     @Query("SELECT * FROM mascotas WHERE id = :mascotaId")
     suspend fun getById(mascotaId: Long): Mascota?
 
+    // Leer mascotas por duenño
+    @Query("SELECT * FROM mascotas WHERE email_duenio = :email")
+    suspend fun getMascotasByDuenio(email: String): List<Mascota>
+
     // Actualizar
     @Update
     suspend fun update(mascota: Mascota)
