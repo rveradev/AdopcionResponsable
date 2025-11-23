@@ -5,6 +5,7 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.navigation.NavOptions
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.NavigationUI
 import androidx.navigation.ui.setupWithNavController
@@ -42,21 +43,15 @@ class MainActivity : AppCompatActivity() {
 
         bottomNavView.setupWithNavController(navController)
 
-        bottomNavView.setOnItemSelectedListener {
-            val estaLogueado = esUsuarioLogueado()
-
-            when (it.itemId) {
-                R.id.loginFragment -> {
-                    if (estaLogueado) {
-                        navController.navigate(R.id.perfilFragment)
-                    } else {
-                        navController.navigate(R.id.loginFragment)
-                    }
-                    true
-                }
-                else -> {
-                    NavigationUI.onNavDestinationSelected(it, navController)
-                    true
+        navController.addOnDestinationChangedListener { _, destination, _ ->
+            if (destination.id == R.id.perfilFragment) {
+                val estaLogueado = esUsuarioLogueado()
+                if (!estaLogueado) {
+                    navController.navigate(R.id.loginFragment, null,
+                        NavOptions.Builder()
+                            .setPopUpTo(R.id.perfilFragment, true)
+                            .build()
+                    )
                 }
             }
         }
