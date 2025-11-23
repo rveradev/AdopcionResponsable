@@ -7,14 +7,12 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.activityViewModels
-import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.viewpager2.widget.ViewPager2
 import cl.unab.adopcionresponsable.R
-import cl.unab.adopcionresponsable.data.db.entity.MascotaDTO
 import cl.unab.adopcionresponsable.databinding.FragmentFormularioMascotaBinding
 import cl.unab.adopcionresponsable.ui.pet.form.DatosBasicosMascotaFragment
 import cl.unab.adopcionresponsable.ui.pet.form.DatosClinicosMascotaFragment
@@ -55,7 +53,6 @@ class FormularioMascotaFragment : Fragment() {
                 viewModel.events.collect { event ->
                     when (event) {
                         is MascotaEvent.SaveSuccess -> {
-                            //Toast.makeText(requireContext(), "Mascota registrada exitosamente.", Toast.LENGTH_LONG).show()
                             findNavController().navigate(R.id.action_formularioMascotaFragment_to_exitoRegistroFragment)
                         }
                         is MascotaEvent.Error -> {

@@ -1,6 +1,7 @@
 package cl.unab.adopcionresponsable.ui.pet
 
 import android.app.Application
+import android.content.Context
 import androidx.lifecycle.AndroidViewModel
 import kotlinx.coroutines.channels.Channel
 import androidx.lifecycle.viewModelScope
@@ -23,6 +24,9 @@ class MascotaViewModel(application: Application) : AndroidViewModel(application)
 
     private val _events = Channel<MascotaEvent>()
     val events = _events.receiveAsFlow()
+
+    private val PREFS_NAME = "MyAppPrefs"
+    private val EMAIL_KEY = "CURRENT_USER_EMAIL"
 
     fun iniciarNuevoRegistro() {
         _mascotaData.value = MascotaDTO()
@@ -102,11 +106,7 @@ class MascotaViewModel(application: Application) : AndroidViewModel(application)
     fun guardarMascota(mascotaDTO: MascotaDTO) {
         viewModelScope.launch {
             try {
-                /*
-                if (mascotaDTO.nombre == null || mascotaDTO.especie == null) {
-                    throw IllegalArgumentException("Faltan campos obligatorios.")
-                }
-                 */
+                val duenioEmail = getDuenoEmail()
 
                 // Conversion
                 val mascotaFinal = Mascota(
@@ -127,7 +127,7 @@ class MascotaViewModel(application: Application) : AndroidViewModel(application)
                     registro_nacional = mascotaDTO.registro_nacional ?: "",
                     microchip = mascotaDTO.microchip ?: "",
                     ruta_imagen = mascotaDTO.ruta_imagen ?: "",
-                    email_duenio = ""
+                    email_duenio = duenioEmail
                 )
 
                 dao.insert(mascotaFinal)
@@ -142,5 +142,10 @@ class MascotaViewModel(application: Application) : AndroidViewModel(application)
                 e.printStackTrace()
             }
         }
+    }
+
+    private fun getDuenoEmail(): String {
+        val sharedPref = getApplication<Application>().getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        return sharedPref.getString(EMAIL_KEY, "") ?: ""
     }
 }
