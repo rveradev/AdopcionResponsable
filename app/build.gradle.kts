@@ -52,6 +52,7 @@ dependencies {
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.navigation.fragment.ktx)
     implementation(libs.androidx.navigation.ui.ktx)
+    implementation(libs.core.ktx)
 
     // Room
     val roomVersion = "2.6.1"
@@ -63,6 +64,9 @@ dependencies {
     // Unit Tests
     // -------------------------------------------------------------------------
     testImplementation(libs.junit)
+    testImplementation(kotlin("test"))
+    testImplementation("androidx.arch.core:core-testing:2.2.0")
+    testImplementation("org.robolectric:robolectric:4.10.3")
 
 
     // Instrumented Tests
