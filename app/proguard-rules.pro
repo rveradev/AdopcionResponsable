@@ -1,21 +1,37 @@
-# Add project specific ProGuard rules here.
-# You can control the set of applied configuration files using the
-# proguardFiles setting in build.gradle.
-#
 # For more details, see
 #   http://developer.android.com/guide/developing/tools/proguard.html
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
 
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
+# ==============================
+# Configuración ProGuard/R8 moderna para Kotlin + Retrofit + ViewModel
+# ==============================
 
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
+# Mantener modelos de datos (POJOs)
+-keep class cl.unab.adopcionresponsable.data.db.entity.** { *; }
+
+# Mantener DAOs de Room
+-keep interface cl.unab.adopcionresponsable.data.db.dao.** { *; }
+
+# Reglas internas de Room
+-keep public class * extends androidx.room.PrimaryKey
+-keep public class * extends androidx.room.Index
+-keep public class * extends androidx.room.Ignore
+-keep public class * extends androidx.room.Dao
+
+# Mantener ViewModels (usados con Reflection)
+-keep class * extends androidx.lifecycle.ViewModel { *; }
+
+# Mantener clases de AndroidX Navigation y Fragments
+-keep class androidx.navigation.** { *; }
+-keep class androidx.fragment.app.** { *; }
+
+# Evitar eliminar anotaciones
+-keepattributes *Annotation*
+
+# Reglas para el runtime de Kotlin
+-keep class kotlin.Metadata { *; }
+-keep class kotlin.coroutines.Continuation
+-keep class kotlinx.coroutines.flow.** { *; }
+
+# Evitar warnings innecesarios
+-dontwarn kotlinx.coroutines.**
