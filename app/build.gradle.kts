@@ -53,6 +53,8 @@ dependencies {
     implementation(libs.androidx.navigation.fragment.ktx)
     implementation(libs.androidx.navigation.ui.ktx)
     implementation(libs.core.ktx)
+    implementation(libs.androidx.fragment.testing)
+    implementation(libs.androidx.espresso.contrib)
 
     // Room
     val roomVersion = "2.6.1"
@@ -67,10 +69,16 @@ dependencies {
     testImplementation(kotlin("test"))
     testImplementation("androidx.arch.core:core-testing:2.2.0")
     testImplementation("org.robolectric:robolectric:4.10.3")
+    testImplementation("org.mockito:mockito-core:5.11.0")
+    testImplementation("org.mockito.kotlin:mockito-kotlin:5.1.0")
 
 
     // Instrumented Tests
     // -------------------------------------------------------------------------
-    androidTestImplementation(libs.androidx.junit)
-    androidTestImplementation(libs.androidx.espresso.core)
+    androidTestImplementation("androidx.test.ext:junit-ktx:1.1.5")
+    androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
+    androidTestImplementation("androidx.fragment:fragment-testing:1.7.1")
+    androidTestImplementation("org.mockito:mockito-android:5.11.0")
+    androidTestImplementation("org.mockito.kotlin:mockito-kotlin:5.1.0")
+    debugImplementation("androidx.fragment:fragment-testing:1.7.1")
 }
