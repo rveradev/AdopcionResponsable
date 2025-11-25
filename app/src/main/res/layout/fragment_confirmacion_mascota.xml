@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/faint_blue_gray"
+    tools:context=".ui.pet.form.ConfirmacionMascotaFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/text_titulo_confirmacion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Revisa y Confirma los Datos"
+            android:textAppearance="@style/TextAppearance.AppCompat.Large"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginBottom="16dp" />
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/card_foto"
+            style="@style/Widget.Material3.CardView.Elevated"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="4dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="FOTO DE LA MASCOTA"
+                    android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+                    android:textStyle="bold" />
+
+                <ImageView
+                    android:id="@+id/image_preview_confirmacion"
+                    android:layout_width="200dp"
+                    android:layout_height="200dp"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="8dp"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/ic_camera"
+                    tools:ignore="ContentDescription" />
+
+                <TextView
+                    android:id="@+id/text_ruta_imagen_confirmacion"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    tools:text="content://..." />
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/card_datos_basicos"
+            style="@style/Widget.Material3.CardView.Elevated"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="4dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="DATOS BÁSICOS"
+                    android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/text_nombre"
+                    style="@style/TextConfirmationItem"
+                    tools:text="Nombre: Toby" />
+
+                <TextView
+                    android:id="@+id/text_especie"
+                    style="@style/TextConfirmationItem"
+                    tools:text="Especie: Perro" />
+
+                <TextView
+                    android:id="@+id/text_sexo"
+                    style="@style/TextConfirmationItem"
+                    tools:text="Sexo: Macho" />
+
+                <TextView
+                    android:id="@+id/text_raza"
+                    style="@style/TextConfirmationItem"
+                    tools:text="Raza: Labrador" />
+
+                <TextView
+                    android:id="@+id/text_color"
+                    style="@style/TextConfirmationItem"
+                    tools:text="Color: Dorado" />
+
+                <TextView
+                    android:id="@+id/text_tamanio"
+                    style="@style/TextConfirmationItem"
+                    tools:text="Tamaño: Grande" />
+
+                <TextView
+                    android:id="@+id/text_fecha_nacimiento"
+                    style="@style/TextConfirmationItem"
+                    tools:text="F. Nacimiento: 01/01/2023" />
+
+                <TextView
+                    android:id="@+id/text_descripcion"
+                    style="@style/TextConfirmationItem"
+                    android:layout_marginTop="8dp"
+                    tools:text="Descripcion: Amigable y juguetón." />
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/card_datos_clinicos"
+            style="@style/Widget.Material3.CardView.Elevated"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="4dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="DATOS CLÍNICOS"
+                    android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/text_esterilizado"
+                    style="@style/TextConfirmationItem"
+                    tools:text="Esterilizado: Sí" />
+
+                <TextView
+                    android:id="@+id/text_vacunado"
+                    style="@style/TextConfirmationItem"
+                    tools:text="Vacunado: Sí" />
+
+                <TextView
+                    android:id="@+id/text_estado_salud"
+                    style="@style/TextConfirmationItem"
+                    tools:text="Estado de Salud: Excelente" />
+
+                <TextView
+                    android:id="@+id/text_requerimientos"
+                    style="@style/TextConfirmationItem"
+                    android:layout_marginTop="8dp"
+                    tools:text="Req. Especificos: Dieta baja en sodio." />
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/card_datos_legal_ubicacion"
+            style="@style/Widget.Material3.CardView.Elevated"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="4dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="LEGAL Y UBICACIÓN"
+                    android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/text_microchip"
+                    style="@style/TextConfirmationItem"
+                    tools:text="Microchip: 987654321" />
+
+                <TextView
+                    android:id="@+id/text_registro_nacional"
+                    style="@style/TextConfirmationItem"
+                    tools:text="Reg. Nacional: XYZ123" />
+
+                <TextView
+                    android:id="@+id/text_region"
+                    style="@style/TextConfirmationItem"
+                    tools:text="Región: Metropolitana" />
+
+                <TextView
+                    android:id="@+id/text_comuna"
+                    style="@style/TextConfirmationItem"
+                    tools:text="Comuna: Santiago" />
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="40dp" />
+
+    </LinearLayout>
+
+</ScrollView>

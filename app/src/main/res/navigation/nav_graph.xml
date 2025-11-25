@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <!-- HOME -->
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="cl.unab.adopcionresponsable.ui.home.HomeFragment"
+        android:label="Inicio"
+        tools:layout="@layout/fragment_home">
+
+        <action
+            android:id="@+id/action_homeFragment_to_detalleMascotaFragment"
+            app:destination="@+id/detalleMascotaFragment"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/detalleMascotaFragment"
+        android:name="cl.unab.adopcionresponsable.ui.home.DetalleMascotaFragment"
+        android:label="Detalle de la Mascota"
+        tools:layout="@layout/fragment_detalle_mascota">
+
+        <argument
+            android:name="mascota"
+            app:argType="cl.unab.adopcionresponsable.data.db.entity.Mascota" />
+    </fragment>
+
+    <!-- LOGIN -->
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="cl.unab.adopcionresponsable.ui.login.LoginFragment"
+        android:label="Login de Usuario"
+        tools:layout="@layout/fragment_login">
+
+        <action
+            android:id="@+id/action_loginFragment_to_homeFragment"
+            app:destination="@+id/homeFragment"/>
+    </fragment>
+
+    <!-- PROFILE -->
+    <fragment
+        android:id="@+id/perfilFragment"
+        android:name="cl.unab.adopcionresponsable.ui.profile.PerfilFragment"
+        android:label="Perfil del Usuario"
+        tools:layout="@layout/fragment_perfil">
+
+        <action android:id="@+id/action_perfilFragment_to_mascotasAdopcionFragment"
+            app:destination="@id/mascotasAdopcionFragment"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/mascotasAdopcionFragment"
+        android:name="cl.unab.adopcionresponsable.ui.profile.MascotasAdopcionFragment"
+        android:label="Mis Mascotas en Adopcion"
+        tools:layout="@layout/fragment_mascotas_adopcion">
+
+    </fragment>
+
+    <!-- PET ADMISSION -->
+    <navigation
+        android:id="@+id/registroMascotaFlow"
+        app:startDestination="@id/informacionMascotaFragment">
+
+        <fragment
+            android:id="@+id/informacionMascotaFragment"
+            android:name="cl.unab.adopcionresponsable.ui.pet.InformacionMascotaFragment"
+            android:label="Información sobre la Mascota"
+            tools:layout="@layout/fragment_informacion_mascota">
+
+            <action
+                android:id="@+id/action_to_formulario"
+                app:destination="@id/formularioMascotaFragment" />
+        </fragment>
+
+        <fragment
+            android:id="@+id/formularioMascotaFragment"
+            android:name="cl.unab.adopcionresponsable.ui.pet.FormularioMascotaFragment"
+            android:label="Registro de Mascota"
+            tools:layout="@layout/fragment_formulario_mascota">
+
+            <action
+                android:id="@+id/action_formularioMascotaFragment_to_exitoRegistroFragment"
+                app:destination="@id/exitoRegistroFragment" />
+        </fragment>
+
+        <fragment
+            android:id="@+id/exitoRegistroFragment"
+            android:name="cl.unab.adopcionresponsable.ui.pet.ExitoRegistroFragment"
+            android:label="Registro Completado"
+            tools:layout="@layout/fragment_exito_registro" >
+
+            <action
+                android:id="@+id/action_exit_to_home"
+                app:destination="@id/homeFragment"
+                app:popUpTo="@id/registroMascotaFlow"
+                app:popUpToInclusive="true" />
+        </fragment>
+    </navigation>
+
+    <!-- INFORMATION -->
+    <fragment
+        android:id="@+id/informacionFragment"
+        android:name="cl.unab.adopcionresponsable.ui.info.InformacionFragment"
+        android:label="Información sobre nuestras Mascotas"
+        tools:layout="@layout/fragment_informacion"/>
+
+</navigation>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/homeFragment"
+        android:enabled="true"
+        android:icon="@drawable/ic_home"
+        android:title="@string/inicio"/>
+    <item
+        android:id="@+id/perfilFragment"
+        android:enabled="true"
+        android:icon="@drawable/ic_account_circle"
+        android:title="@string/perfil"/>
+    <item
+        android:id="@+id/registroMascotaFlow"
+        android:enabled="true"
+        android:icon="@drawable/ic_pets"
+        android:title="@string/ingresar"
+        android:visible="false"/>
+    <item
+        android:id="@+id/informacionFragment"
+        android:enabled="true"
+        android:icon="@drawable/ic_help"
+        android:title="@string/informacion"/>
+</menu>
